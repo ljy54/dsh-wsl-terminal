@@ -46,6 +46,18 @@ test('ignores malformed registry values', () => {
   assert.equal(resolveUser({ '\\\\wsl.localhost\\Ubuntu': { username: 42 } }, '\\\\wsl.localhost\\Ubuntu\\home'), undefined)
 })
 
+test('accepts only well-formed usernames', () => {
+  const key = '\\\\wsl.localhost\\Ubuntu'
+  const withUser = (name) => resolveUser({ [key]: { username: name } }, '\\\\wsl.localhost\\Ubuntu\\home')
+  assert.equal(withUser('ljyu'), 'ljyu')
+  assert.equal(withUser('user.name-x'), 'user.name-x')
+  assert.equal(withUser('_svc'), '_svc')
+  assert.equal(withUser('-u'), undefined)
+  assert.equal(withUser('a b'), undefined)
+  assert.equal(withUser('root\n--cd'), undefined)
+  assert.equal(withUser('x'.repeat(65)), undefined)
+})
+
 test('builds argv with and without a user', () => {
   assert.deepEqual(wslArgv({ distro: 'Ubuntu Preview', linuxPath: '/home/a', user: 'u1' }, 'C:\\W\\wsl.exe'),
     ['C:\\W\\wsl.exe', '-d', 'Ubuntu Preview', '-u', 'u1', '--cd', '/home/a', '-e', 'bash', '-l'])
