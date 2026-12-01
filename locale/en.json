@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "WSL sidebar terminals",
+    "description": "Opens a WSL workspace's sidebar terminals inside its distribution: the shell starts as the workspace's configured user (otherwise the distribution default) at the workspace's Linux path, and Windows workspaces keep their own shell. The plugin wraps DSH's terminal controller, so if a future release moves those hooks it warns in the host log and terminals fall back to the Windows shell."
+  }
+}
