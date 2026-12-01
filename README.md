@@ -37,6 +37,10 @@ dsh plugin --profile desktop add https://github.com/ljy54/dsh-wsl-terminal.git
 
 装完从托盘**完全退出** DSH 再打开——宿主行只在启动时挂载，刷新页面不算。
 
+> `--profile desktop` 是 Desktop 的 profile 名；用 `dsh web` 的话换成 `--profile web`（或你自己的 profile 名）。
+>
+> 更新：仓库发布新版本后，重跑同一条 `dsh plugin ... add` 命令，再重启 DSH。
+
 也可以装本地目录（自用/开发）：
 
 ```powershell
