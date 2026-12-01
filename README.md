@@ -27,6 +27,14 @@ DSH 的侧栏终端由 `dsh-api-terminal-controller` 提供，它按「执行环
 2. Windows 工作区打开终端 → 仍是 pwsh/cmd，`pwd` 是 Windows 路径。
 3. WSL 会话里让 agent 调 `bash` → 与安装前一致（插件用 AsyncLocalStorage 只标记浏览器终端分配，agent 的 `node + wsl-relay.js` 走不到改写）。
 
+### 验证记录
+
+2026-12-01，DSH Desktop `0.2.2-rc.5`，Windows / WSL `Ubuntu-26.04`：
+
+- WSL 工作区 `\\wsl.localhost\Ubuntu-26.04\home\ljy54\oslab`：终端标签 `WSL · Ubuntu-26.04`，提示符 `ljy54@LAPTOP-3KRJDCKB:~/oslab$`，`pwd` → `/home/ljy54/oslab`。
+- Windows 工作区 `F:\xiangmu`：终端仍是 PowerShell（`PS F:\xiangmu>`）。
+- 同一 WSL 会话内 agent 调 `bash`：`uname -a` 显示 WSL2 内核，`pwd` → `/home/ljy54/oslab`，`whoami` → `ljy54`，与安装前一致。
+
 ## 失效时
 
 包装点在 DSH 的内部实现上：`TerminalController.prototype.spawn` 与 subprocess 提供者原型的 `spawnTerminal`。任一消失时插件保持 inert，并在宿主日志里留一条：
