@@ -4,7 +4,23 @@
   "description": "Open a WSL workspace's sidebar terminals inside the distribution.",
   "type": "module",
   "license": "MIT",
-  "private": true,
+  "author": "ljy54",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ljy54/dsh-wsl-terminal.git"
+  },
+  "homepage": "https://github.com/ljy54/dsh-wsl-terminal#readme",
+  "bugs": {
+    "url": "https://github.com/ljy54/dsh-wsl-terminal/issues"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "wsl",
+    "terminal",
+    "windows"
+  ],
   "main": "index.js",
   "engines": {
     "dsh": ">=0.2.2-rc.3 <0.3.0",
@@ -23,12 +39,18 @@
     "cordis.patch.yml",
     "locale/*.json",
     "icon.svg",
-    "README.md"
+    "README.md",
+    "LICENSE"
   ],
   "icon": "./icon.svg",
   "dsh": {
     "bundle": {
       "patch": "./cordis.patch.yml"
+    },
+    "compatibility": {
+      "dshReleases": {
+        "0.2.2-rc.5": "compatible"
+      }
     }
   }
 }
